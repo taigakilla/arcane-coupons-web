@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import '@taigakilla/arcane-ui/styles.css';
 import './globals.css';
+import { Navbar } from '@/components/Navbar';
 
 export const metadata: Metadata = {
   title: 'Arcane Coupons',
@@ -14,6 +15,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
+      <Navbar />
       <body className="antialiased bg-arcane-darker min-h-screen">{children}</body>
     </html>
   );
