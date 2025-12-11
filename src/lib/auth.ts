@@ -1,9 +1,12 @@
 'use client';
 
-import type { User } from '@/types/api';
-
 const TOKEN_KEY = 'arcane_token';
 const USER_KEY = 'arcane_user';
+
+export interface StoredUser {
+  email: string;
+  roles: string[];
+}
 
 export const auth = {
   getToken(): string | null {
@@ -15,14 +18,14 @@ export const auth = {
     localStorage.setItem(TOKEN_KEY, token);
   },
 
-  getUser(): User | null {
+  getUser(): StoredUser | null {
     if (typeof window === 'undefined') return null;
     const user = localStorage.getItem(USER_KEY);
     return user ? JSON.parse(user) : null;
   },
 
-  setUser(user: User): void {
-    localStorage.setItem(USER_KEY, JSON.stringify(user));
+  setUser(email: string, roles: string[]): void {
+    localStorage.setItem(USER_KEY, JSON.stringify({ email, roles }));
   },
 
   logout(): void {
@@ -37,6 +40,11 @@ export const auth = {
 
   isAdmin(): boolean {
     const user = this.getUser();
-    return user?.role === 'Admin';
+    return user?.roles.includes('Admin') ?? false;
+  },
+
+  hasRole(role: string): boolean {
+    const user = this.getUser();
+    return user?.roles.includes(role) ?? false;
   },
 };

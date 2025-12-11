@@ -19,7 +19,7 @@ export interface Coupon {
 export interface User {
   id: string;
   email: string;
-  role: 'Admin' | 'User';
+  roles: string[];
 }
 
 export interface LoginRequest {
@@ -35,7 +35,9 @@ export interface RegisterRequest {
 export interface LoginResponse {
   data: {
     token: string;
-    user: User;
+    email: string;
+    roles: string[];
+    expiresAt: string;
   };
   message: string;
   statusCode: number;

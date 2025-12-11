@@ -10,7 +10,7 @@ import type {
 } from '@/types/api';
 import { auth } from './auth';
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000/api';
+const API_URL = `${process.env.NEXT_PUBLIC_API_URL}/api` || 'http://localhost:5000/api';
 
 class ApiClient {
   private async request<T>(endpoint: string, options: RequestInit = {}): Promise<ApiResponse<T>> {
@@ -35,10 +35,12 @@ class ApiClient {
   }
 
   async login(credentials: LoginRequest): Promise<LoginResponse> {
-    return this.request<LoginResponse['data']>('/auth/login', {
+    const response = await this.request<LoginResponse['data']>('/auth/login', {
       method: 'POST',
       body: JSON.stringify(credentials),
-    }) as Promise<LoginResponse>;
+    });
+
+    return response as LoginResponse;
   }
 
   async register(data: RegisterRequest): Promise<ApiResponse<void>> {

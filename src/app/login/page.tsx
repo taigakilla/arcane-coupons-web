@@ -22,9 +22,9 @@ export default function LoginPage() {
       const response = await apiClient.login({ email, password });
 
       auth.setToken(response.data.token);
-      auth.setUser(response.data.user);
+      auth.setUser(response.data.email, response.data.roles);
 
-      if (response.data.user.role === 'Admin') {
+      if (response.data.roles.includes('Admin')) {
         router.push('/dashboard');
       } else {
         router.push('/checkout');
@@ -100,8 +100,8 @@ export default function LoginPage() {
         <div className="mt-8 p-4 rounded-lg bg-arcane-blue-dark/20 border border-arcane-blue-dark text-xs space-y-2">
           <p className="text-arcane-gold font-semibold">🔮 Demo Credentials:</p>
           <div className="text-slate-400 space-y-1">
-            <p>Admin: admin@arcane.com / Admin@123</p>
-            <p>User: user@arcane.com / User@123</p>
+            <p>Admin: admin1@arcane.com / ArcaneAdmin1!</p>
+            <p>User: user1@arcane.com / ArcaneUser1!</p>
           </div>
         </div>
       </Card>

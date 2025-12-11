@@ -4,12 +4,11 @@ import { Badge, Button } from '@taigakilla/arcane-ui';
 import { usePathname, useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { auth } from '@/lib/auth';
-import type { User } from '@/types/api';
 
 export function Navbar() {
   const router = useRouter();
   const pathname = usePathname();
-  const [user, setUser] = useState<User | null>(null);
+  const [user, setUser] = useState<{ email: string; roles: string[] } | null>(null);
 
   useEffect(() => {
     setUser(auth.getUser());
@@ -23,10 +22,12 @@ export function Navbar() {
     return null;
   }
 
+  const isAdmin = user?.roles.includes('Admin');
+  const primaryRole = user?.roles[0] || 'User'; // Pega primeira role pra exibir
+
   return (
     <nav className="border-b border-arcane-slate-700 bg-arcane-dark/50 backdrop-blur-sm sticky top-0 z-50">
       <div className="container mx-auto px-4 py-4 flex items-center justify-between">
-        {/* Logo */}
         <button
           type="button"
           onClick={() => router.push('/')}
@@ -37,7 +38,7 @@ export function Navbar() {
 
         {user && (
           <div className="flex items-center gap-6">
-            {user.role === 'Admin' && (
+            {isAdmin && (
               <button
                 type="button"
                 onClick={() => router.push('/dashboard')}
@@ -62,8 +63,8 @@ export function Navbar() {
             <>
               <div className="flex items-center gap-2">
                 <span className="text-sm text-slate-400">{user.email}</span>
-                <Badge variant={user.role === 'Admin' ? 'info' : 'default'} size="sm">
-                  {user.role}
+                <Badge variant={isAdmin ? 'info' : 'default'} size="sm">
+                  {primaryRole}
                 </Badge>
               </div>
               <Button variant="ghost" size="sm" onClick={handleLogout}>
