@@ -41,13 +41,17 @@ export default function RegisterPage() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center p-4 bg-linear-to-br from-arcane-darker via-arcane-dark to-arcane-blue-dark">
+    <div className="min-h-screen flex items-center justify-center p-4 bg-linear-to-br from-arcane-darker via-arcane-dark to-purple-900">
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-10 right-10 w-64 h-64 bg-arcane-purple opacity-5 rounded-full blur-3xl animate-pulse-glow" />
-        <div className="absolute bottom-10 left-10 w-96 h-96 bg-arcane-gold opacity-5 rounded-full blur-3xl animate-pulse-glow" />
+        <div className="absolute top-10 right-10 w-64 h-64 bg-pink-500 opacity-10 rounded-full blur-3xl animate-pulse-glow" />
+        <div className="absolute bottom-10 left-10 w-96 h-96 bg-arcane-purple opacity-10 rounded-full blur-3xl animate-pulse-glow" />
       </div>
 
-      <Card variant="bordered" glow className="w-full max-w-md relative z-10">
+      <Card
+        variant="bordered"
+        glow
+        className="w-full max-w-md relative z-10 border-arcane-purple shadow-[0_0_30px_rgba(139,92,246,0.3)]"
+      >
         <div className="text-center mb-8">
           <div className="inline-block p-4 rounded-full bg-arcane-purple/10 mb-4">
             <div className="w-16 h-16 text-arcane-purple text-5xl flex items-center justify-center">
@@ -66,7 +70,7 @@ export default function RegisterPage() {
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             required
-            glow
+            className="focus:ring-arcane-purple focus:shadow-[0_0_20px_rgba(139,92,246,0.3)]"
           />
 
           <Input
@@ -76,7 +80,7 @@ export default function RegisterPage() {
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             required
-            glow
+            className="focus:ring-arcane-purple focus:shadow-[0_0_20px_rgba(139,92,246,0.3)]"
           />
 
           <Input
@@ -86,7 +90,7 @@ export default function RegisterPage() {
             value={confirmPassword}
             onChange={(e) => setConfirmPassword(e.target.value)}
             required
-            glow
+            className="focus:ring-arcane-purple focus:shadow-[0_0_20px_rgba(139,92,246,0.3)]"
           />
 
           {error && (
