@@ -50,3 +50,15 @@ export const registerSchema = z
     message: 'Passwords do not match',
     path: ['confirmPassword'],
   });
+
+export const applyCouponSchema = z.object({
+  code: z
+    .string()
+    .min(1, 'Coupon code is required')
+    .transform((val) => val.toUpperCase()),
+
+  originalAmount: z
+    .number()
+    .positive('Order amount must be positive')
+    .min(0.01, 'Minimum order is $0.01'),
+});

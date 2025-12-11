@@ -3,7 +3,7 @@
 import { Button, Card, Input } from '@taigakilla/arcane-ui';
 import { Loader2, Save } from 'lucide-react';
 import { useEffect, useState } from 'react';
-import z from 'zod';
+import { z } from 'zod';
 import { couponSchema } from '@/lib/validations';
 import type { Coupon, CreateCouponRequest, DiscountType } from '@/types/api';
 

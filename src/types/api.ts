@@ -61,10 +61,11 @@ export interface ApplyCouponRequest {
 
 export interface ApplyCouponResponse {
   data: {
-    originalAmount: number;
+    applied: boolean;
+    discountAmount: number;
+    failureReason: string;
     finalAmount: number;
-    discount: number;
-    couponCode: string;
+    originalAmount: number;
   };
   message: string;
   success: boolean;

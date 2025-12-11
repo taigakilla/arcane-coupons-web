@@ -3,7 +3,7 @@
 import { Button, Card, Input } from '@taigakilla/arcane-ui';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
-import z from 'zod';
+import { z } from 'zod';
 import { apiClient } from '@/lib/api-client';
 import { registerSchema } from '@/lib/validations';
 
