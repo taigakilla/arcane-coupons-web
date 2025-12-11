@@ -3,7 +3,9 @@
 import { Button, Card, Input } from '@taigakilla/arcane-ui';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
+import z from 'zod';
 import { apiClient } from '@/lib/api-client';
+import { registerSchema } from '@/lib/validations';
 
 export default function RegisterPage() {
   const router = useRouter();
@@ -16,25 +18,27 @@ export default function RegisterPage() {
   const handleRegister = async (e: React.FormEvent) => {
     e.preventDefault();
     setError('');
-
-    if (password !== confirmPassword) {
-      setError('Passwords do not match');
-      return;
-    }
-
-    if (password.length < 6) {
-      setError('Password must be at least 6 characters');
-      return;
-    }
-
     setLoading(true);
 
     try {
-      await apiClient.register({ email, password });
+      const validatedData = registerSchema.parse({
+        email,
+        password,
+        confirmPassword,
+      });
+
+      await apiClient.register({
+        email: validatedData.email,
+        password: validatedData.password,
+      });
 
       router.push('/login?registered=true');
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Registration failed');
+      if (err instanceof z.ZodError) {
+        setError(err.message);
+      } else {
+        setError(err instanceof Error ? err.message : 'Registration failed');
+      }
     } finally {
       setLoading(false);
     }

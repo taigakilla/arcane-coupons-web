@@ -15,8 +15,10 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <Navbar />
-      <body className="antialiased bg-arcane-darker min-h-screen">{children}</body>
+      <body className="antialiased bg-arcane-darker min-h-screen">
+        <Navbar />
+        {children}
+      </body>
     </html>
   );
 }
