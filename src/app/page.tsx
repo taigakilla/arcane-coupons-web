@@ -1,65 +1,101 @@
-import Image from "next/image";
+import { Badge, Button, Card, Input, Toast } from '@taigakilla/arcane-ui';
 
 export default function Home() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <main className="container mx-auto px-4 py-12 space-y-12">
+      <header className="text-center space-y-4">
+        <h1 className="text-5xl font-bold text-arcane-gold">Arcane Coupons</h1>
+        <p className="text-slate-400 text-lg">Mystical Discount Management</p>
+      </header>
+
+      {/* Showcase Components */}
+      <section className="space-y-8">
+        <div className="space-y-4">
+          <h2 className="text-2xl font-semibold text-arcane-gold">Buttons</h2>
+          <div className="flex flex-wrap gap-4">
+            <Button variant="primary">Primary Button</Button>
+            <Button variant="secondary">Secondary Button</Button>
+            <Button variant="ghost">Ghost Button</Button>
+            <Button variant="primary" size="sm">
+              Small
+            </Button>
+            <Button variant="primary" size="lg">
+              Large
+            </Button>
+            <Button glow>Mystical Glow</Button>
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
+
+        <div className="space-y-4">
+          <h2 className="text-2xl font-semibold text-arcane-gold">Cards</h2>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <Card variant="default">
+              <h3 className="font-semibold mb-2">Default Card</h3>
+              <p className="text-sm text-slate-400">Standard card with subtle border</p>
+            </Card>
+            <Card variant="elevated">
+              <h3 className="font-semibold mb-2">Elevated Card</h3>
+              <p className="text-sm text-slate-400">Card with shadow elevation</p>
+            </Card>
+            <Card variant="bordered" glow>
+              <h3 className="font-semibold mb-2">Bordered Glow</h3>
+              <p className="text-sm text-slate-400">Premium card with golden border</p>
+            </Card>
+          </div>
+        </div>
+
+        <div className="space-y-4">
+          <h2 className="text-2xl font-semibold text-arcane-gold">Inputs</h2>
+          <div className="max-w-md space-y-4">
+            <Input label="Email" type="email" placeholder="your@email.com" />
+            <Input label="Password" type="password" placeholder="Enter password" />
+            <Input label="Coupon Code" placeholder="ARCANE2024" error="This coupon has expired" />
+          </div>
+        </div>
+
+        <div className="space-y-4">
+          <h2 className="text-2xl font-semibold text-arcane-gold">Badges</h2>
+          <div className="flex flex-wrap gap-3">
+            <Badge variant="default">Default</Badge>
+            <Badge variant="success">Active</Badge>
+            <Badge variant="warning">Expiring Soon</Badge>
+            <Badge variant="error">Expired</Badge>
+            <Badge variant="info">3 uses left</Badge>
+            <Badge variant="success" size="sm">
+              Small
+            </Badge>
+            <Badge variant="info" size="lg">
+              Large
+            </Badge>
+          </div>
+        </div>
+
+        <div className="space-y-4">
+          <h2 className="text-2xl font-semibold text-arcane-gold">Toasts</h2>
+          <div className="space-y-4 max-w-md">
+            <Toast
+              variant="success"
+              title="Coupon Applied!"
+              description="You saved $10 on your order"
             />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+            <Toast
+              variant="error"
+              title="Invalid Coupon"
+              description="This coupon has expired or reached max usage"
+            />
+            <Toast
+              variant="warning"
+              title="Expiring Soon"
+              description="This coupon will expire in 2 days"
+            />
+            <Toast
+              variant="info"
+              title="New Coupon Available"
+              description="Check out our latest mystical discounts"
+            />
+          </div>
         </div>
-      </main>
-    </div>
+      </section>
+    </main>
   );
 }
